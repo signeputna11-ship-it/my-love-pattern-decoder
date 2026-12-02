@@ -9,13 +9,16 @@ import coverImage from "@/assets/my-love-pattern-cover.png";
 
 export const Route = createFileRoute("/checkout")({
   component: CheckoutPage,
-  validateSearch: (search: Record<string, unknown>) => ({
-    slug: typeof search.slug === "string" ? search.slug : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { slug?: string } =>
+    typeof search["slug"] === "string" ? { slug: search["slug"] } : {},
   head: () => ({
     meta: [
       { title: "Unlock the Reset Kit · My Love Pattern" },
       { name: "description", content: "Lifetime access to the My Love Pattern Reset Kit." },
+      { property: "og:title", content: "Unlock the Reset Kit · My Love Pattern" },
+      { property: "og:description", content: "Lifetime access to the My Love Pattern Reset Kit." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
